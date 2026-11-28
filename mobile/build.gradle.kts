@@ -30,8 +30,8 @@ android {
         // Lower than the watch's floor: a phone app has no reason to require Wear OS 3.
         minSdk = 26
         targetSdk = 36
-        versionCode = 104000
-        versionName = "1.4.0"
+        versionCode = 104010
+        versionName = "1.4.1"
         // CI (Tramline) passes -PversionCode/-PversionName; local builds keep the literals above,
         // which scripts/set-gradle-version.sh and the Fastfile still read and rewrite.
         project.findProperty("versionCode")?.toString()?.let { versionCode = it.toInt() }

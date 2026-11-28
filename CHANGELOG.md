@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/MaybeItsSoftware/london-dock-compass/compare/v1.4.0...v1.4.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **reseed:** accept TfL's text dock terminal IDs ([8fedbc6](https://github.com/MaybeItsSoftware/london-dock-compass/commit/8fedbc6a7605ff6ca6e0e4060ae0f858c30691b1))
+
 # [1.4.0](https://github.com/MaybeItsSoftware/london-dock-compass/compare/v1.3.1...v1.4.0) (2026-09-25)
 
 

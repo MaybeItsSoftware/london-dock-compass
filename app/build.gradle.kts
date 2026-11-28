@@ -37,8 +37,8 @@ android {
         // The odd slot: one applicationId ships two bundles and Play wants a unique code for
         // each. Wear takes the higher one so a device matching both gets the watch build.
         // scripts/set-gradle-version.sh keeps this and :mobile in step.
-        versionCode = 104001
-        versionName = "1.4.0"
+        versionCode = 104011
+        versionName = "1.4.1"
         // CI (Tramline) passes -PversionCode/-PversionName; local builds keep the literals above,
         // which scripts/set-gradle-version.sh and the Fastfile still read and rewrite.
         project.findProperty("versionCode")?.toString()?.let { versionCode = it.toInt() }
