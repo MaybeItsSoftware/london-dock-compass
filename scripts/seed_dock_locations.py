@@ -73,6 +73,16 @@ def additional_properties(entry: dict) -> dict:
     return {prop["key"]: prop["value"] for prop in entry.get("additionalProperties", [])}
 
 
+def terminal_name(raw: str) -> int | str | None:
+    """TfL's dock terminal ID: historically all digits ("001023"), but newer
+    docks carry IDs like "STAT-0093". Keep numbers as numbers and anything else
+    as the original text. The app ignores this field; it is kept for reference."""
+    raw = raw.strip()
+    if not raw:
+        return None
+    return int(raw) if raw.isdigit() else raw
+
+
 def to_station(entry: dict) -> dict:
     props = additional_properties(entry)
 
@@ -85,7 +95,7 @@ def to_station(entry: dict) -> dict:
     return {
         "id": station_id,
         "name": entry["commonName"],
-        "terminalName": int(props["TerminalName"]),
+        "terminalName": terminal_name(props.get("TerminalName", "")),
         "lat": entry["lat"],
         "long": entry["lon"],
         "installed": props.get("Installed", "").lower() == "true",
