@@ -122,7 +122,7 @@ platform :android do
 
     upload_to_play_store(
       package_name:            APP_ID,
-      json_key_data:           ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      **play_credentials,
       validate_only:           options[:validate_only] || false,
       track:                   options[:track] || TRACKS["wear"]["internal"],
       version_code:            version_code,
@@ -148,7 +148,7 @@ platform :android do
       Supply::Options.available_options,
       {
         package_name:  APP_ID,
-        json_key_data: ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+        **play_credentials,
         track:         "internal",
       },
     )
@@ -171,10 +171,26 @@ platform :android do
 
   desc "Download metadata and screenshots from Google Play Store"
   lane :download_metadata do
-    sh("bundle exec fastlane supply init --json_key_data '#{ENV["PLAY_SERVICE_ACCOUNT_JSON"]}' --metadata_path '#{File.join(__dir__, "metadata", "android")}'")
+    creds = play_credentials
+    flag = creds[:json_key] ? "--json_key '#{creds[:json_key]}'" : "--json_key_data '#{creds[:json_key_data]}'"
+    sh("bundle exec fastlane supply init #{flag} --metadata_path '#{File.join(__dir__, "metadata", "android")}'")
   end
 
   # --- helpers -------------------------------------------------------------
+
+  # Prefer Workload Identity Federation (GOOGLE_APPLICATION_CREDENTIALS written
+  # by google-github-actions/auth) or an explicit local key file, falling back
+  # to inline PLAY_SERVICE_ACCOUNT_JSON so legacy/local invocations keep working.
+  def play_credentials
+    file = ENV["GOOGLE_APPLICATION_CREDENTIALS"].to_s
+    file = ENV["PLAY_JSON_KEY_FILE"].to_s if file.strip.empty?
+    return { json_key: File.expand_path(file) } unless file.strip.empty?
+
+    json = ENV["PLAY_SERVICE_ACCOUNT_JSON"].to_s
+    return { json_key_data: json } unless json.strip.empty?
+
+    UI.user_error!("Play credentials missing: configure GCP WIF (GOOGLE_APPLICATION_CREDENTIALS) or set PLAY_JSON_KEY_FILE / PLAY_SERVICE_ACCOUNT_JSON")
+  end
 
   # The store listing is global, not per-track: images go live as soon as the
   # edit commits, whatever track the bundle lands on. Uploading them from one
@@ -189,7 +205,7 @@ platform :android do
       package_name:            APP_ID,
       track:                   options[:track],
       aab:                     WEAR_AAB,
-      json_key_data:           ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      **play_credentials,
       skip_upload_apk:         true,
       skip_upload_metadata:    !options[:with_listing],
       skip_upload_images:      !options[:with_listing],
@@ -203,7 +219,7 @@ platform :android do
       package_name:            APP_ID,
       track:                   options[:track],
       aab:                     MOBILE_AAB,
-      json_key_data:           ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      **play_credentials,
       skip_upload_apk:         true,
       skip_upload_metadata:    true,
       skip_upload_images:      true,
@@ -224,7 +240,7 @@ platform :android do
       track_promote_to:             options[:to],
       track_promote_release_status: options[:status],
       version_code:                 options[:version_code],
-      json_key_data:                ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      **play_credentials,
       skip_upload_apk:              true,
       skip_upload_aab:              true,
       skip_upload_metadata:         true,

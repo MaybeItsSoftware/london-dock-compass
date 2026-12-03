@@ -48,6 +48,9 @@ jobs:
     name: Android → Play ${{ inputs.track }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
     steps:
       # Deliberately not `ref: inputs.version`. Checking out the tag pins the
       # *pipeline* to whatever it looked like at release time, so a Fastfile bug
@@ -59,6 +62,13 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Authenticate to Google Cloud (WIF)
+        if: ${{ vars.GCP_PLAY_WIF_PROVIDER != '' && vars.GCP_PLAY_SERVICE_ACCOUNT != '' }}
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_PLAY_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PLAY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
       # Inputs go through env rather than straight into the run block: they are
       # attacker-shaped strings as far as the shell is concerned, and version is
       # optional, so it has to be appended conditionally rather than passed empty
