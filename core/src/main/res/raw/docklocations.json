@@ -181,6 +181,20 @@
       "temporary": false
     }
   ],
+  "gcpvjht": [
+    {
+      "id": 14,
+      "name": "Argyle Street, Kings Cross",
+      "terminalName": 1011,
+      "lat": 51.529416,
+      "long": -0.123944,
+      "installed": true,
+      "locked": false,
+      "installDate": 1278341040000,
+      "removalDate": null,
+      "temporary": false
+    }
+  ],
   "gcpvj4d": [
     {
       "id": 15,
@@ -3635,6 +3649,20 @@
       "temporary": false
     }
   ],
+  "gcpuuwp": [
+    {
+      "id": 268,
+      "name": "Belgrave Road, Victoria",
+      "terminalName": 1087,
+      "lat": 51.493204,
+      "long": -0.144132,
+      "installed": true,
+      "locked": false,
+      "installDate": 1279714920000,
+      "removalDate": null,
+      "temporary": false
+    }
+  ],
   "gcpuvzq": [
     {
       "id": 269,
@@ -5325,20 +5353,6 @@
       "temporary": false
     }
   ],
-  "gcpuvmp": [
-    {
-      "id": 412,
-      "name": "Cleaver Street, Kennington",
-      "terminalName": 10628,
-      "lat": 51.488105,
-      "long": -0.110121,
-      "installed": true,
-      "locked": false,
-      "installDate": 1302006180000,
-      "removalDate": null,
-      "temporary": false
-    }
-  ],
   "gcpuuse": [
     {
       "id": 419,
@@ -5487,20 +5501,6 @@
       "installed": true,
       "locked": false,
       "installDate": 1323361560000,
-      "removalDate": null,
-      "temporary": false
-    }
-  ],
-  "gcpuvt7": [
-    {
-      "id": 435,
-      "name": "Kennington Station, Kennington",
-      "terminalName": 22170,
-      "lat": 51.488852,
-      "long": -0.105593,
-      "installed": true,
-      "locked": false,
-      "installDate": 1323346020000,
       "removalDate": null,
       "temporary": false
     }
@@ -7743,20 +7743,6 @@
       "temporary": false
     }
   ],
-  "gcpug5z": [
-    {
-      "id": 616,
-      "name": "Aintree Street, Fulham",
-      "terminalName": 200098,
-      "lat": 51.481021,
-      "long": -0.209973,
-      "installed": true,
-      "locked": false,
-      "installDate": null,
-      "removalDate": null,
-      "temporary": false
-    }
-  ],
   "gcpug60": [
     {
       "id": 617,
@@ -7977,20 +7963,6 @@
       "installed": true,
       "locked": false,
       "installDate": 1381220700000,
-      "removalDate": null,
-      "temporary": false
-    }
-  ],
-  "gcpugjr": [
-    {
-      "id": 633,
-      "name": "Vereker Road, West Kensington",
-      "terminalName": 200116,
-      "lat": 51.489591,
-      "long": -0.209378,
-      "installed": true,
-      "locked": false,
-      "installDate": 1381402920000,
       "removalDate": null,
       "temporary": false
     }
@@ -9559,20 +9531,6 @@
       "installed": true,
       "locked": false,
       "installDate": 1385997240000,
-      "removalDate": null,
-      "temporary": false
-    }
-  ],
-  "gcpvnnn": [
-    {
-      "id": 748,
-      "name": "Hertford Road, De Beauvoir Town",
-      "terminalName": 300092,
-      "lat": 51.537277,
-      "long": -0.079201,
-      "installed": true,
-      "locked": false,
-      "installDate": 1386159900000,
       "removalDate": null,
       "temporary": false
     }
