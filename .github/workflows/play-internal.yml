@@ -48,7 +48,7 @@ jobs:
           PLAY_TOKEN: ${{ steps.pick.outputs.access_token }}
         run: |
           FLOOR=$(grep -oP 'versionCode = \K[0-9]+' mobile/build.gradle.kts | head -1)
-          CODE=$(python3 .github/play-internal.py next-code "$PACKAGE" "$FLOOR" 01)
+          CODE=$(python3 .github/play-internal.py next-code "$PACKAGE" "$FLOOR" "01" )
           echo "CODE=$CODE" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
