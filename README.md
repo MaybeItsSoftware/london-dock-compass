@@ -261,3 +261,7 @@ The pipeline is live — this section is what a fresh clone or a new app would n
    - `KEY_PASSWORD`
    - `PLAY_STORE_SERVICE_ACCOUNT_JSON`
 3. **Manually submit the first build to Play Console.** A brand-new app listing's very first APK/AAB must be uploaded by hand through the Play Console UI — the Play Developer API (and therefore fastlane) only accepts uploads to an app that already has an existing listing. The automated `deploy`/`promote` workflows are for shipping updates to that existing listing, not for the initial store submission.
+
+## Licence
+
+AGPL-3.0. See [LICENSE](./LICENSE).
